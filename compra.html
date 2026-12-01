@@ -8,14 +8,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+/>
 </head>
 <body>
 
   <!-- BARRA DE NAVEGACIÓN -->
   <header class="encabezado">
     <div class="contenedor-nav">
-      <a href="index.html" class="marca-logo">FASHION STORE</a>
-
+      <a href="compra.html" class="marca-logo">
+    <img src="IMG/Marca.png" alt="Fashion Store">
+</a>
       <nav class="menu-navegacion" aria-label="Menú principal">
         <a href="index.html" class="enlace-nav">INICIO</a>
         <a href="productos.html" class="enlace-nav">PRODUCTOS</a>
@@ -37,35 +42,85 @@
     <div class="panel-pedido">
       <form id="formularioPedido">
         <div class="campo-formulario">
-          <label for="nombreCompleto">Apellidos y Nombres Completos:</label>
-          <input type="text" id="nombreCompleto" name="nombreCompleto" placeholder="Ingresa tu nombre" required />
-        </div>
+  <label for="nombreCompleto">Apellidos y Nombres Completos:</label>
+  <input
+    type="text"
+    id="nombreCompleto"
+    name="nombreCompleto"
+    placeholder="Ingresa tus apellidos y nombres"
+    minlength="5"
+    maxlength="80"
+    pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+"
+    title="Ingresa solamente letras y espacios."
+    required
+  />
+</div>
 
-        <div class="campo-formulario">
-          <label for="correoElectronico">Correo Electronico:</label>
-          <input type="email" id="correoElectronico" name="correoElectronico" placeholder="Ejemplo@gmail,com" required />
-        </div>
 
-        <div class="campo-formulario">
-          <label for="numeroTelefono">Numero de telefono:</label>
-          <input type="tel" id="numeroTelefono" name="numeroTelefono" placeholder="Ingresa tu telefono" required />
-        </div>
+<div class="campo-formulario">
+  <label for="correoElectronico">Correo electrónico:</label>
+  <input
+    type="email"
+    id="correoElectronico"
+    name="correoElectronico"
+    placeholder="ejemplo@gmail.com"
+    maxlength="100"
+    pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+    title="Ingresa un correo válido, por ejemplo: ejemplo@gmail.com"
+    required
+  />
+</div>
 
-        <div class="campo-formulario">
-          <label for="direccionEntrega">Direccion de entrega:</label>
-          <input type="text" id="direccionEntrega" name="direccionEntrega" placeholder="Ingresa tu dirección" required />
-        </div>
 
-        <div class="campo-formulario">
-          <label for="metodoPago">Metodo de pago:</label>
-          <input type="text" id="metodoPago" name="metodoPago" list="opcionesPago" placeholder="Ingresa tu metodo de pago" required />
-          <datalist id="opcionesPago">
-            <option value="Tarjeta de crédito / débito"></option>
-            <option value="Yape / Plin"></option>
-            <option value="Transferencia bancaria"></option>
-            <option value="Pago contra entrega"></option>
-          </datalist>
-        </div>
+<div class="campo-formulario">
+  <label for="numeroTelefono">Número de teléfono:</label>
+  <input
+    type="tel"
+    id="numeroTelefono"
+    name="numeroTelefono"
+    placeholder="Ejemplo: 987654321"
+    inputmode="numeric"
+    maxlength="9"
+    pattern="9[0-9]{8}"
+    title="El teléfono debe comenzar con 9 y tener exactamente 9 dígitos."
+    required
+  />
+</div>
+
+<div class="campo-formulario">
+  <label for="direccionEntrega">Dirección de entrega:</label>
+  <input
+    type="text"
+    id="direccionEntrega"
+    name="direccionEntrega"
+    placeholder="Ingresa tu dirección"
+    minlength="8"
+    maxlength="150"
+    required
+  />
+</div>
+
+<div class="campo-formulario">
+  <label for="metodoPago">Método de pago:</label>
+  <select
+    id="metodoPago"
+    name="metodoPago"
+    required
+  >
+    <option value="">Selecciona un método de pago</option>
+    <option value="Tarjeta de crédito / débito">
+      Tarjeta de crédito / débito
+    </option>
+    <option value="Yape / Plin">Yape / Plin</option>
+    <option value="Transferencia bancaria">
+      Transferencia bancaria
+    </option>
+    <option value="Pago contra entrega">
+      Pago contra entrega
+    </option>
+  </select>
+</div>
+
 
         <div class="resumen-pedido-box">
           <strong>Prendas seleccionadas en tu pedido:</strong>
@@ -92,11 +147,19 @@
     <h3>Síguenos en nuestras redes sociales</h3>
 
     <div class="redes-sociales">
-    <a href="https://www.instagram.com/" target="_blank">Instagram</a>
 
-    <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
 
-    <a href="https://www.tiktok.com/" target="_blank">TikTok</a>
+    <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+
+    <a href="https://www.tiktok.com/" target="_blank" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+
 </div>
 
     <p class="copyright">

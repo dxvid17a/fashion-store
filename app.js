@@ -225,10 +225,61 @@ function actualizarCarrito() {
     .join("");
 }
 
+
 const formulario = document.getElementById("formularioPedido");
+
 if (formulario) {
+
+  const correo = document.getElementById("correoElectronico");
+  const telefono = document.getElementById("numeroTelefono");
+
+  // VALIDAR CORREO ELECTRÓNICO
+  function validarCorreo() {
+    const expresionCorreo = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!expresionCorreo.test(correo.value.trim())) {
+      correo.setCustomValidity(
+        "Correo incorrecto"
+      );
+    } else {
+      correo.setCustomValidity("");
+    }
+  }
+
+  // VALIDAR TELÉFONO
+  function validarTelefono() {
+    if (!/^9[0-9]{8}$/.test(telefono.value)) {
+      telefono.setCustomValidity(
+        "El teléfono debe comenzar con 9 y tener exactamente 9 dígitos."
+      );
+    } else {
+      telefono.setCustomValidity("");
+    }
+  }
+
+  // COMPROBAR MIENTRAS SE ESCRIBE
+  correo.addEventListener("input", validarCorreo);
+
+  telefono.addEventListener("input", validarTelefono);
+
+  // PROCESAR EL PEDIDO
   formulario.addEventListener("submit", function (e) {
+
     e.preventDefault();
+
+    validarCorreo();
+    validarTelefono();
+
+    // DETENER SI HAY ERRORES
+    if (!formulario.checkValidity()) {
+      formulario.reportValidity();
+      return;
+    }
+// VALIDAR QUE HAYA PRENDAS EN EL CARRITO
+if (carrito.length === 0) {
+  alert("No puedes realizar el pedido. Primero debes agregar una prenda al carrito.");
+  return;
+}
     const nombre = document.getElementById("nombreCompleto").value.trim();
     const total = document.getElementById("totalPedido").textContent;
     const confirmacion = document.getElementById("mensajeConfirmacion");
@@ -241,9 +292,23 @@ if (formulario) {
     guardarCarrito();
     actualizarCarrito();
     this.reset();
+
   });
 }
 
 renderizarDestacados();
 renderizarColeccion();
 actualizarCarrito();
+
+// VALIDACIÓN DEL NÚMERO DE TELÉFONO
+const telefono = document.getElementById("numeroTelefono");
+
+if (telefono) {
+  telefono.addEventListener("input", function () {
+    // Permitir solamente números
+    this.value = this.value.replace(/[^0-9]/g, "");
+
+    // Limitar a 9 dígitos
+    this.value = this.value.slice(0, 9);
+  });
+}
